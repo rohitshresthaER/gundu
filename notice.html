@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003893" />
+  <title>Notice Board | Gundu Smart Ward</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+<base target="_blank">
+</head>
+<body>
+  <div class="flag-strip" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>📢 Notice Board <span style="font-weight:400">· सूचना पाटी</span></h1>
+        <p class="sub">Official notices from Gundu Ward Office · Ward No. 7</p>
+      </div>
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <!-- ===== BOARD ===== -->
+    <section class="card">
+      <h2>Public Notices <span>/ सार्वजनिक सूचनाहरू</span></h2>
+
+      <div class="notice-tools">
+        <input type="text" id="notice-search" placeholder="🔍 Search notices..." />
+        <select id="notice-filter">
+          <option value="all">All categories</option>
+          <option value="Urgent">Urgent</option>
+          <option value="Deadline">Deadline</option>
+          <option value="Event">Event</option>
+          <option value="General">General</option>
+        </select>
+        <button type="button" class="btn secondary" id="ward-login-btn">🔐 Ward: Add Notice</button>
+      </div>
+
+      <div id="notice-list" style="margin-top:16px"></div>
+    </section>
+
+    <!-- ===== WARD FORM (hidden until PIN) ===== -->
+    <section class="card" id="notice-form-card" style="display:none">
+      <h2 id="notice-form-title">Publish New Notice <span>/ नयाँ सूचना</span></h2>
+
+      <form id="notice-form" class="form-grid" novalidate>
+        <input type="hidden" id="n-id" />
+        <div class="field full">
+          <label for="n-title">Notice Title / शीर्षक *</label>
+          <input type="text" id="n-title" required />
+        </div>
+        <div class="field">
+          <label for="n-category">Category / श्रेणी *</label>
+          <select id="n-category" required>
+            <option>General</option>
+            <option>Urgent</option>
+            <option>Deadline</option>
+            <option>Event</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-date">Publish Date / मिति *</label>
+          <input type="date" id="n-date" required />
+        </div>
+        <div class="field full">
+          <label for="n-body">Notice Body / विस्तृत विवरण *</label>
+          <textarea id="n-body" required placeholder="Write the full notice text here..."></textarea>
+        </div>
+        <div class="field full">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer">
+            <input type="checkbox" id="n-pinned" style="width:16px;height:16px" />
+            📌 Pin to top / माथि टाँस्ने
+          </label>
+        </div>
+        <div class="field full form-actions">
+          <button type="submit" class="btn">📢 Publish Notice</button>
+          <button type="button" class="btn ghost" id="n-cancel">Cancel</button>
+        </div>
+      </form>
+      <p class="pin-banner" id="ward-logged-note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © Gundu Smart Ward · Suryabinayak Municipality, Ward No. 7, Bhaktapur · Demo 2026
+  </footer>
+
+  <script src="notice.js"></script>
+</body>
+</html>

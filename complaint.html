@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003893" />
+  <title>Complaint Portal | Gundu Smart Ward</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+<base target="_blank">
+</head>
+<body>
+  <div class="flag-strip" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>📝 Complaint Portal <span style="font-weight:400">· गुनासो पोर्टल</span></h1>
+        <p class="sub">Gundu Smart Ward · Ward No. 7, Suryabinayak Municipality</p>
+      </div>
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <!-- ===== SUBMIT FORM ===== -->
+    <section class="card" id="submit-section">
+      <h2>Submit a Complaint <span>/ गुनासो दर्ता गर्नुहोस्</span></h2>
+
+      <form id="complaint-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="c-name">Full Name / पूरा नाम *</label>
+          <input type="text" id="c-name" required />
+        </div>
+        <div class="field">
+          <label for="c-phone">Phone / मोबाइल *</label>
+          <input type="tel" id="c-phone" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="field full">
+          <label for="c-address">Address in Ward / वडाभित्रको ठेगाना *</label>
+          <input type="text" id="c-address" required placeholder="Tole / street name" />
+        </div>
+        <div class="field">
+          <label for="c-category">Category / श्रेणी *</label>
+          <select id="c-category" required>
+            <option value="">— Select —</option>
+            <option>Road / Path</option>
+            <option>Drinking Water</option>
+            <option>Sanitation / Waste</option>
+            <option>Street Light</option>
+            <option>Drainage / Flood</option>
+            <option>Public Land / Encroachment</option>
+            <option>Noise / Public Nuisance</option>
+            <option>Ward Staff Conduct</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-subject">Subject / विषय *</label>
+          <input type="text" id="c-subject" required />
+        </div>
+        <div class="field full">
+          <label for="c-details">Complaint Details / गुनासोको विस्तृत विवरण *</label>
+          <textarea id="c-details" required placeholder="Describe the problem, location, and when it started..."></textarea>
+        </div>
+        <div class="field full">
+          <span class="field" style="font-size:12.5px;font-weight:600;color:var(--blue-dark)">Identity preference / पहिचान:</span>
+          <div class="radio-row">
+            <label><input type="radio" name="c-anon" value="no" checked /> Show my name to the ward</label>
+            <label><input type="radio" name="c-anon" value="yes" /> Anonymous (name hidden)</label>
+          </div>
+        </div>
+        <div class="field full form-actions">
+          <button type="submit" class="btn">📨 Submit Complaint</button>
+          <button type="reset" class="btn ghost">Clear Form</button>
+        </div>
+      </form>
+
+      <div id="complaint-success" class="success-box" style="display:none"></div>
+      <p class="pin-banner" id="privacy-note">
+        ⚠️ Demo: complaints are saved in this browser only (no server). For official filing,
+        also call <strong>01-5090155</strong> or visit the ward office.
+      </p>
+    </section>
+
+    <!-- ===== TRACK ===== -->
+    <section class="card">
+      <h2>Track Your Complaint <span>/ गुनासोको अवस्था हेर्नुहोस्</span></h2>
+      <div class="track-row">
+        <input type="text" id="track-id" placeholder="Enter complaint ID e.g. GW-2026-1234" />
+        <button type="button" class="btn secondary" id="track-btn">Track</button>
+      </div>
+      <div id="track-result" style="margin-top:12px"></div>
+      <p class="pin-banner">Status is updated by the ward office in the demo dataset.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © Gundu Smart Ward · Suryabinayak Municipality, Ward No. 7, Bhaktapur · Demo 2026
+  </footer>
+
+  <script src="complaint.js"></script>
+</body>
+</html>

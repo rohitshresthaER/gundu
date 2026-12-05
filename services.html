@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003893" />
+  <title>Services | Gundu Smart Ward</title>
+<link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    .main-navigation {
+      background: #003893;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .main-navigation a {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: background 0.25s ease;
+    }
+    .main-navigation a:hover,
+    .main-navigation a:focus,
+    .main-navigation a.active {
+      background: #e63946;
+    }
+    .assistant-layout {
+      max-width: 900px;
+      margin: 18px auto 28px;
+      padding: 0 14px;
+    }
+    .assistant-layout .chat-card {
+      min-height: 620px;
+    }
+    @media (max-width: 650px) {
+      .nav-inner { gap: 0; padding: 5px; }
+      .main-navigation a { padding: 10px 9px; font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="flag-strip" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-circle logo-img-circle" aria-hidden="true">
+          <img class="logo-img" src="OIP.webp" alt="Logo" width="56" height="56" />
+        </div>
+      </div>
+      <div class="header-text">
+        <p class="gov-line">नेपाल सरकार · Government of Nepal</p>
+        <p class="muni-line">सूर्यविनायक नगरपालिका · Suryabinayak Municipality</p>
+        <h1>गुण्डु स्मार्ट वडा · Gundu Smart Ward</h1>
+        <p class="ward-line">वडा नं. ७ · Ward No. 7 · Bhaktapur</p>
+      </div>
+      <div class="logo-wrap">
+        <div class="logo-circle secondary flag-circle" aria-label="Nepal flag">
+          <img class="nepal-flag" src="f1.gif" alt="Flag of Nepal" width="100" height="100" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="main-navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html">Home / गृहपृष्ठ</a>
+      <a href="services.html" class="active">Services / सेवाहरू</a>
+      <a href="assistant.html">AI Assistant / एआई सहायक</a>
+      <a href="notice.html">Notices</a>
+      <a href="complaint.html">Complaints</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#quick-tips">Quick Tips</a>
+    </div>
+  </nav>
+
+  <!-- NOTICE BAR -->
+  <div class="notice-bar" role="region" aria-label="Important notices">
+    <div class="notice-label">IMPORTANT</div>
+    <div class="notice-track-wrap">
+      <div class="notice-track">
+        <span class="notice-item">⚠️ Information assistant only — not an official registration portal</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Always confirm with the ward</span>
+        <span class="notice-item">🔔 यो केवल जानकारी सहायक हो — आधिकारिक दर्ता पोर्टल होइन</span>
+        <span class="notice-item">⚠️ Information assistant only — not an official registration portal</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Always confirm with the ward</span>
+        <span class="notice-item">🔔 यो केवल जानकारी सहायक हो — आधिकारिक दर्ता पोर्टल होइन</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-layout">
+    <section class="card">
+      <h2>Ward Services <span>/ वडा सेवाहरू</span></h2>
+      <p class="page-intro">Select a service to ask the AI assistant, or browse by category. All details are sample until verified by the ward.</p>
+
+      <div id="category-filter" class="category-filter" role="tablist"></div>
+      <div id="service-buttons" class="service-grid services-page-grid"></div>
+
+      <p class="demo-note" style="margin-top:14px">
+        Need help deciding? Use the
+        <a href="assistant.html">AI Assistant</a>
+        and ask in Nepali or English.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © Gundu Smart Ward · Suryabinayak Municipality, Ward No. 7, Bhaktapur · Demo 2026
+  </footer>
+
+  <script src="kb.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("service-buttons");
+      const filter = document.getElementById("category-filter");
+      let cat = "all";
+      const cats = ["all", "civil", "recommendation", "social", "other"];
+      const names = KNOWLEDGE_BASE.ui.en.categories;
+
+      function renderFilter() {
+        filter.innerHTML = "";
+        cats.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cat-btn" + (c === cat ? " active" : "");
+          b.textContent = names[c] || c;
+          b.addEventListener("click", () => { cat = c; renderFilter(); renderServices(); });
+          filter.appendChild(b);
+        });
+      }
+
+      function renderServices() {
+        grid.innerHTML = "";
+        KNOWLEDGE_BASE.services
+          .filter((s) => cat === "all" || s.category === cat)
+          .forEach((svc) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "service-btn";
+            btn.innerHTML = '<span class="icon">' + svc.icon + "</span><span>" + svc.name.en + "</span>";
+            btn.addEventListener("click", () => {
+              location.href = "assistant.html?service=" + encodeURIComponent(svc.id);
+            });
+            grid.appendChild(btn);
+          });
+      }
+
+      renderFilter();
+      renderServices();
+    })();
+  </script>
+</body>
+</html>
