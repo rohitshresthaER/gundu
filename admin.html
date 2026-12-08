@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundu Smart Ward | Admin Login</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="brand">
+                <div class="brand-icon">🏛️</div>
+                <h2>Gundu Smart Ward</h2>
+            </div>
+
+            <div class="welcome">
+                <h1>Welcome Back!</h1>
+                <p>Smart Digital Governance for a Better Community.</p>
+            </div>
+
+            <div class="footer-text">
+                © 2026 Gundu Smart Ward. All rights reserved.
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-box">
+
+                <h2>Admin Login</h2>
+                <p class="subtitle">Sign in to access your dashboard</p>
+
+                <form id="loginForm">
+
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit" id="loginBtn">
+                        Sign In
+                    </button>
+
+                    <p id="loginMessage"></p>
+
+                </form>
+
+                <div class="login-note">
+                    Authorized personnel only
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

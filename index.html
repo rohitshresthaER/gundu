@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003893" />
+  <meta name="description" content="Gundu Smart Ward — Ward No. 7, Suryabinayak Municipality, Bhaktapur" />
+  <title>Home | Gundu Smart Ward | गुण्डु स्मार्ट वडा</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    .main-navigation {
+      background: #003893;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .main-navigation a {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.25s ease;
+      border-radius: 4px;
+    }
+
+    .main-navigation a:hover,
+    .main-navigation a:focus,
+    .main-navigation a.active {
+      background: #e63946;
+    }
+
+    #contact,
+    #quick-tips,
+    #members,
+    #location {
+      scroll-margin-top: 90px;
+    }
+
+    .home-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 1100px;
+      margin: 18px auto 28px;
+      padding: 0 14px;
+    }
+
+    .home-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .overview-item {
+      background: #f5f8ff;
+      border: 1px solid #d8e0ef;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .ov-label {
+      display: block;
+      font-size: 11.5px;
+      color: #5c6b82;
+      margin-bottom: 2px;
+    }
+
+    .ov-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #00245c;
+    }
+
+    .demo-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: #9a6200;
+      background: #fff8e6;
+      border: 1px solid #f0d48a;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #003893;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .action-btn.secondary {
+      background: #fff;
+      color: #00245c;
+      border: 1.5px solid #003893;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .member-card {
+      background: #f7faff;
+      border: 1px solid #d8e0ef;
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .member-avatar {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #e8f0ff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .member-card h3 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      color: #00245c;
+    }
+
+    .member-role {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: #5c6b82;
+    }
+
+    .member-name {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .member-meta {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #5c6b82;
+    }
+
+    .location-text {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .map-wrap {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #d8e0ef;
+      aspect-ratio: 16 / 9;
+      background: #e8eef8;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #5c6b82;
+    }
+
+    .map-note a {
+      color: #003893;
+    }
+
+    @media (max-width: 800px) {
+      .home-layout {
+        grid-template-columns: 1fr;
+      }
+      .members-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-inner {
+        gap: 0;
+        padding: 5px;
+      }
+      .main-navigation a {
+        padding: 10px 9px;
+        font-size: 12px;
+      }
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <div class="flag-strip" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-circle logo-img-circle" aria-hidden="true">
+          <img class="logo-img" src="OIP.webp" alt="Logo" width="56" height="56" />
+        </div>
+      </div>
+
+      <div class="header-text">
+        <p class="gov-line">नेपाल सरकार · Government of Nepal</p>
+        <p class="muni-line">सूर्यविनायक नगरपालिका · Suryabinayak Municipality</p>
+        <h1>गुण्डु स्मार्ट वडा · Gundu Smart Ward</h1>
+        <p class="ward-line">वडा नं. ७ · Ward No. 7 · Bhaktapur</p>
+      </div>
+
+      <div class="logo-wrap">
+        <div class="logo-circle secondary flag-circle" aria-label="Nepal flag">
+          <img class="nepal-flag" src="f1.gif" alt="Flag of Nepal" width="100" height="100" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION -->
+  <nav class="main-navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="active">Home / गृहपृष्ठ</a>
+      <a href="services.html">Services / सेवाहरू</a>
+      <a href="assistant.html">AI Assistant / एआई सहायक</a>
+      <a href="notice.html">Notices</a>
+      <a href="complaint.html">Complaints</a>
+      <a href="#contact">Contact</a>
+      <a href="#quick-tips">Quick Tips</a>
+    </div>
+  </nav>
+
+  <!-- NOTICE BAR -->
+  <div class="notice-bar" id="notices" role="region" aria-label="Important notices">
+    <div class="notice-label">IMPORTANT</div>
+    <div class="notice-track-wrap">
+      <div class="notice-track" id="notice-track">
+        <span class="notice-item">⚠️ DEMO VERSION — Sample information only; ward verification pending</span>
+        <span class="notice-item">📋 Most registrations must be done within 35 days</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Municipality: 01-6619625</span>
+        <span class="notice-item">📄 Bring original documents and photocopies when visiting the ward</span>
+        <span class="notice-item">🔔 डेमो संस्करण — नमुना जानकारी मात्र; वडाको पुष्टि बाँकी</span>
+        <span class="notice-item">⏰ दर्ता प्रायः ३५ दिनभित्र गर्नुपर्छ · कागजात सक्कल र प्रतिलिपि लैजानुहोस्</span>
+        <span class="notice-item">⚠️ DEMO VERSION — Sample information only; ward verification pending</span>
+        <span class="notice-item">📋 Most registrations must be done within 35 days</span>
+        <span class="notice-item">📞 Ward Office: 01-5090155 · Municipality: 01-6619625</span>
+        <span class="notice-item">📄 Bring original documents and photocopies when visiting the ward</span>
+        <span class="notice-item">🔔 डेमो संस्करण — नमुना जानकारी मात्र; वडाको पुष्टि बाँकी</span>
+        <span class="notice-item">⏰ दर्ता प्रायः ३५ दिनभित्र गर्नुपर्छ · कागजात सक्कल र प्रतिलिपि लैजानुहोस्</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME CONTENT (no AI, no services grid) -->
+  <main class="home-layout">
+
+    <!-- Ward Overview -->
+    <section class="card home-card">
+      <h2>Ward Overview <span>/ वडा विवरण</span></h2>
+      <div class="overview-grid">
+        <div class="overview-item">
+          <span class="ov-label">Ward No. / वडा नं.</span>
+          <span class="ov-value">7</span>
+        </div>
+        <div class="overview-item">
+          <span class="ov-label">Municipality / नगरपालिका</span>
+          <span class="ov-value">Suryabinayak</span>
+        </div>
+        <div class="overview-item">
+          <span class="ov-label">District / जिल्ला</span>
+          <span class="ov-value">Bhaktapur</span>
+        </div>
+        <div class="overview-item">
+          <span class="ov-label">Province / प्रदेश</span>
+          <span class="ov-value">Bagmati</span>
+        </div>
+        <div class="overview-item">
+          <span class="ov-label">Area (approx.)</span>
+          <span class="ov-value">To be confirmed</span>
+        </div>
+        <div class="overview-item">
+          <span class="ov-label">Population (approx.)</span>
+          <span class="ov-value">To be confirmed</span>
+        </div>
+      </div>
+      <p class="demo-note">Sample overview — official figures pending ward verification.</p>
+      <div class="home-actions">
+        <a class="action-btn" href="services.html">View Services / सेवाहरू</a>
+        <a class="action-btn secondary" href="assistant.html">Ask AI Assistant / एआई सहायक</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="card home-card" id="contact">
+      <h2>Contact <span>/ सम्पर्क</span></h2>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Ward Office / वडा कार्यालय</span>
+          <a href="tel:015090155">01-5090155</a>
+        </li>
+        <li>
+          <span class="contact-label">Municipality / नगरपालिका</span>
+          <a href="tel:016619625">01-6619625</a>
+        </li>
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:official@suryabinayakmun.gov.np">official@suryabinayakmun.gov.np</a>
+        </li>
+        <li>
+          <span class="contact-label">Website</span>
+          <a href="https://www.suryabinayakmun.gov.np" target="_blank" rel="noopener">suryabinayakmun.gov.np</a>
+        </li>
+      </ul>
+      <p class="note">Office hours: to be confirmed with the ward office.</p>
+    </section>
+
+    <!-- Ward Members -->
+    <section class="card home-card full-width" id="members">
+      <h2>Ward Members <span>/ वडा सदस्यहरू</span></h2>
+      <p class="demo-note">Sample data for demo — replace with official elected members after verification.</p>
+      <div class="members-grid">
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Ward Chairperson</h3>
+          <p class="member-role">वडा अध्यक्ष</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Female Member</h3>
+          <p class="member-role">महिला सदस्य</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Female Member</h3>
+          <p class="member-role">महिला सदस्य</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Ward Member</h3>
+          <p class="member-role">वडा सदस्य</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Ward Member</h3>
+          <p class="member-role">वडा सदस्य</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+        <article class="member-card">
+          <div class="member-avatar">👤</div>
+          <h3>Ward Secretary</h3>
+          <p class="member-role">वडा सचिव</p>
+          <p class="member-name">Name to be confirmed</p>
+          <p class="member-meta">Phone: —</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="card home-card full-width" id="location">
+      <h2>Location <span>/ स्थान</span></h2>
+      <p class="location-text">
+        <strong>Gundu Ward Office</strong> — Ward No. 7, Suryabinayak Municipality, Bhaktapur, Bagmati Province, Nepal.
+      </p>
+      <p class="location-text">
+        <strong>गुण्डु वडा कार्यालय</strong> — वडा नं. ७, सूर्यविनायक नगरपालिका, भक्तपुर, बागमती प्रदेश, नेपाल।
+      </p>
+      <div class="map-wrap">
+        <iframe
+          title="Suryabinayak Ward 7 map"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=85.400%2C27.640%2C85.460%2C27.690&amp;layer=mapnik&amp;marker=27.665%2C85.430"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <p class="map-note">
+        Map shows approximate area of Suryabinayak, Bhaktapur.
+        <a href="https://www.openstreetmap.org/?mlat=27.665&amp;mlon=85.430#map=14/27.665/85.430" target="_blank" rel="noopener">Open full map</a>
+        · Exact ward office pin to be confirmed.
+      </p>
+    </section>
+
+    <!-- Quick Tips -->
+    <section class="card home-card full-width" id="quick-tips">
+      <h2>Quick Tips <span>/ द्रुत सुझाव</span></h2>
+      <ul class="tips-list">
+        <li>Most registrations have a 35-day deadline.</li>
+        <li>Bring original documents + photocopies.</li>
+        <li>Call the ward office before visiting.</li>
+      </ul>
+    </section>
+
+  </main>
+
+<div class="admin-access">
+    <a href="admin.html">
+        🔐 Admin Login
+    </a>
+</div>
+
+  <footer class="site-footer">
+    © Gundu Smart Ward · Suryabinayak Municipality, Ward No. 7, Bhaktapur · Demo 2026
+    <div style="margin-top: 10px;">
+      <a href="#top" style="color: inherit; text-decoration: underline;">Back to Top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

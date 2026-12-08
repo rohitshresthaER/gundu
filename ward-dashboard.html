@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ward Admin Dashboard | Gundu Smart Ward</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>🏛️</span>
+            <h2>Gundu Smart Ward</h2>
+        </div>
+
+        <p class="menu-label">WARD ADMIN</p>
+
+        <a href="#" class="menu-item active">📊 Dashboard</a>
+        <a href="#services" class="menu-item">📋 Ward Services</a>
+
+        <div class="sidebar-bottom">
+            <button onclick="logout()" class="logout-btn">
+                ↪ Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Ward Dashboard</h1>
+                <p>Welcome to Gundu Smart Ward Administration</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👤</span>
+                <div>
+                    <strong>Ward Administrator</strong>
+                    <small id="wardInfo">Loading Ward...</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>🏘️</span>
+                <h3 id="wardNumber">--</h3>
+                <p>Ward Number</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📋</span>
+                <h3 id="totalServices">--</h3>
+                <p>Ward Services</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏛️</span>
+                <h3 id="municipality">--</h3>
+                <p>Municipality</p>
+            </div>
+
+        </section>
+
+        <section class="content-card" id="services">
+            <div class="section-heading">
+                <div>
+                    <h2>Ward Services</h2>
+                    <p>Manage services provided by your ward</p>
+                </div>
+            </div>
+
+            <p>Ward service management will be added in the next step.</p>
+        </section>
+
+    </main>
+</div>
+
+<script src="ward-dashboard.js"></script>
+
+</body>
+</html>

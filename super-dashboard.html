@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard | Gundu Smart Ward</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>🏛️</span>
+            <h2>Gundu Smart Ward</h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="#" class="menu-item active">📊 Dashboard</a>
+        <a href="#wards" class="menu-item">🏘️ Manage Wards</a>
+        <a href="#admins" class="menu-item">👥 Ward Admins</a>
+
+        <div class="sidebar-bottom">
+            <button onclick="logout()" class="logout-btn">
+                ↪ Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Municipality Dashboard</h1>
+                <p>Welcome to Gundu Smart Ward Administration</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👤</span>
+                <div>
+                    <strong>Super Admin</strong>
+                    <small>Municipality Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>🏘️</span>
+                <h3 id="totalWards">0</h3>
+                <p>Total Wards</p>
+            </div>
+
+            <div class="stat-card">
+                <span>👥</span>
+                <h3 id="totalAdmins">--</h3>
+                <p>Ward Administrators</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏛️</span>
+                <h3>Suryabinayak</h3>
+                <p>Municipality</p>
+            </div>
+
+        </section>
+
+        <!-- WARD MANAGEMENT -->
+        <section class="content-card" id="wards">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Ward Management</h2>
+                    <p>View and manage municipality wards</p>
+                </div>
+
+                <button onclick="showWardForm()" class="primary-btn">
+                    + Add New Ward
+                </button>
+            </div>
+
+            <div id="wardForm" class="form-box" style="display:none;">
+
+                <h3>Create New Ward</h3>
+
+                <form id="createWardForm">
+
+                    <input type="number" id="wardNumber"
+                        placeholder="Ward Number" min="1" required>
+
+                    <input type="text" id="wardName"
+                        placeholder="Ward Name" required>
+
+                    <input type="text" id="municipality"
+                        placeholder="Municipality Name"
+                        value="Suryabinayak" required>
+
+                    <button type="submit" class="primary-btn">
+                        Save Ward
+                    </button>
+
+                </form>
+
+                <p id="wardMessage"></p>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ward Number</th>
+                            <th>Ward Name</th>
+                            <th>Municipality</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="wardTableBody">
+                        <tr>
+                            <td colspan="4">Loading wards...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- ADMIN MANAGEMENT -->
+        <section class="content-card" id="admins">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Ward Admin Management</h2>
+                    <p>Create administrators for individual wards</p>
+                </div>
+            </div>
+
+            <form id="createAdminForm" class="admin-form">
+
+                <input type="text" id="adminUsername"
+                    placeholder="Username" required>
+
+                <input type="password" id="adminPassword"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8" required>
+
+                <input type="number" id="adminWardId"
+                    placeholder="Ward ID" min="1" required>
+
+                <button type="submit" class="primary-btn">
+                    Create Ward Admin
+                </button>
+
+            </form>
+
+            <p id="adminMessage"></p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="super-dashboard.js"></script>
+
+</body>
+</html>
